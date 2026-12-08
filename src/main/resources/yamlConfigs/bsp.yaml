@@ -1,0 +1,19 @@
+name: dsp
+description: daily stock prices
+timeout: 10
+pages:
+  - pageName: landingPage
+    url: https://www.nseindia.in
+    referer: https://www.nseindia.in
+    validationStatusCode: 403
+  - pageName: SearchPage
+    url: https://www.nseindia.in/api/NextApi/globalSearch/equity?symbol=$gParam1$
+    referer: https://www.nseindia.in
+    validationStatusCode: 200
+  - pageName: HistoricalPage
+    url: https://www.nseindia.in/api/NextApi/apiClient/GetQuoteApi?functionName=getHistoricalTradeData&symbol=$gParam1$&series=$gParam2$&fromDate=$startDate1$&toDate=$endDate1$&csv=true
+    referer: https://www.nseindia.in
+    validationStatusCode: 200
+    persistantData: true
+    
+
