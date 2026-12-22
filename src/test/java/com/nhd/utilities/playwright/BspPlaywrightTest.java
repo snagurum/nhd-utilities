@@ -156,6 +156,6 @@ class BspPlaywrightTest {
     }
 
     private static MockMvc mockMvc(BspPlaywright browser) {
-        return MockMvcBuilders.standaloneSetup(new PlaywrightController(browser, 2, 5)).build();
+        return MockMvcBuilders.standaloneSetup(new PlaywrightController(browser, mock(IndicesPlaywright.class), 2, 5)).build();
     }
 }
